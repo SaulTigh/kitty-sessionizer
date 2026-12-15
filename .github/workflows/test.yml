@@ -1,0 +1,44 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Homebrew gives the same fd and fzf on both systems. The apt fzf is too
+      # old for the picker options, and apt names fd `fdfind`.
+      - name: Install tools (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zsh
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew install fd fzf
+          echo "$HOMEBREW_PREFIX/bin" >> "$GITHUB_PATH"
+          curl -fsSL https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin launch=n
+          echo "$HOME/.local/kitty.app/bin" >> "$GITHUB_PATH"
+
+      - name: Install tools (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          brew install fd fzf
+          brew install --cask kitty
+
+      - name: Show versions
+        run: |
+          zsh --version
+          fd --version
+          fzf --version
+          kitty --version
+
+      - run: make test
