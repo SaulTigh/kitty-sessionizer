@@ -268,6 +268,21 @@ test_enter_records_the_project_and_restores_tabs() {
     [[ "$(<"$FAKE_LOG")" == *"--tab-title"$'\n'"proj :: zsh"* ]] || fail "zsh tab not reopened: $(<"$FAKE_LOG")"
 }
 
+test_first_switch_closes_the_tab_with_no_session() {
+    KITTY_WINDOW_ID=7
+    ks_session_enter "$PROJ"
+    local expected
+    expected="$(print -rl -- close-tab --match 'window_id:7 and session:^$' "")"
+    [[ "$(<"$FAKE_LOG")" == *$'\n'"$expected" ]] || fail "startup tab not closed last: $(<"$FAKE_LOG")"
+}
+
+test_later_switch_keeps_the_tab_with_no_session() {
+    KITTY_WINDOW_ID=7
+    ks_tracker_set_current "$A"
+    ks_session_enter "$PROJ"
+    [[ "$(<"$FAKE_LOG")" != *close-tab* ]] || fail "a tab was closed: $(<"$FAKE_LOG")"
+}
+
 picker_paths() {
     typeset -ga reply=()
     local line

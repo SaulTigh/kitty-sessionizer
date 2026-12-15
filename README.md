@@ -161,6 +161,9 @@ stay on top and the rest sort by match.
 
 Pick a plain file instead of a directory to open it in a new tab in your editor.
 
+kitty starts with one tab that belongs to no session. The first switch closes
+that tab, so only the tabs of the session stay. Later switches keep every tab.
+
 ### Clone a repository
 
 `clone` asks four things:
