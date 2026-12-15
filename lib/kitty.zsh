@@ -83,6 +83,14 @@ ks_kitty_close_tabs() {
     ks_kitty close-tab --match "$1"
 }
 
+# Close the tab that holds the window of this action, but only when that tab
+# belongs to no session. kitty starts with such a tab, and `goto_session` keeps
+# it next to the tabs of the session.
+ks_kitty_close_own_plain_tab() {
+    [[ -n "${KITTY_WINDOW_ID:-}" ]] || return 0
+    ks_kitty_close_tabs "window_id:$KITTY_WINDOW_ID and session:^\$"
+}
+
 # kitty reads a match value as a regular expression, so a name with a dot or a
 # bracket has to be escaped first. A space becomes \s because kitty splits a
 # match expression on spaces to read its boolean operators.

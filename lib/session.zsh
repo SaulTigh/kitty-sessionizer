@@ -177,16 +177,23 @@ ks_session_goto() {
 #
 # The caller saves the layout of the session it leaves, because each action does
 # that at a different moment.
+#
+# The first switch in this kitty closes the plain tab the action started from,
+# so the session does not open next to the startup tab. A later switch keeps a
+# plain tab, because the user opened it on purpose.
 ks_session_enter() {
-    local repo="$1" session
+    local repo="$1" session first=""
     ks_session_check_template "$repo"
     ks_session_path_for "$repo"
     session="$REPLY"
     ks_session_ensure "$session" "$repo"
+    ks_tracker_current
+    [[ -n "$REPLY" ]] || first=1
     ks_tracker_set_current "$session"
     ks_tracker_add_active "$session"
     ks_tracker_set_project "$session" "$repo"
     ks_session_goto "$session"
+    [[ -z "$first" ]] || ks_kitty_close_own_plain_tab
 }
 
 # Every saved session file, in the array `ks_sessions`. A project under a
