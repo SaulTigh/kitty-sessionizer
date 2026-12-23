@@ -181,9 +181,9 @@ overwritten.
 
 `delete` lists every saved session with the picker markers.
 
-1. Mark sessions with `x` or `Tab`, or all of them with `a` or `Ctrl-A`, then
-   press Enter. Enter alone marks nothing: the cursor is not a mark.
-2. `Delete` to confirm, or `Cancel`.
+Mark sessions with `x` or `Tab`, or all of them with `a` or `Ctrl-A`, then press
+Enter. The marked sessions go at once, with no second prompt. Enter alone marks
+nothing: the cursor is not a mark. Esc cancels.
 
 The action removes the files, then closes the kitty tabs of the deleted
 sessions. When your own session is among them:
