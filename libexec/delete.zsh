@@ -69,14 +69,6 @@ typeset -gi ks_n=${#ks_targets}
 ks_plural $ks_n session
 typeset -g ks_label="$REPLY"
 
-ks_blank
-if ! ks_gum_confirm "Delete $ks_n $ks_label?" "Delete" "Cancel"; then
-    ks_gum_line "${KS_C_DIM}Cancelled, nothing deleted.${KS_C_RESET}"
-    ks_blank
-    ks_pause "${ks_gum_indent}Press any key to close…"
-    return 0
-fi
-
 typeset -gA ks_target_set=()
 for ks_file in "${ks_targets[@]}"; do
     ks_target_set[$ks_file]=1

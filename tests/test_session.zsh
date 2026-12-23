@@ -283,6 +283,16 @@ test_later_switch_keeps_the_tab_with_no_session() {
     [[ "$(<"$FAKE_LOG")" != *close-tab* ]] || fail "a tab was closed: $(<"$FAKE_LOG")"
 }
 
+test_delete_removes_a_marked_session_without_a_second_prompt() {
+    ks_tracker_add_active "$B"
+    print -rl -- '#!/bin/sh' '[ "$1" = choose ] && grep work-a' > "$TMP/gum"
+    chmod +x "$TMP/gum"
+    KS_GUM="$TMP/gum" zsh "$KS_ROOT/bin/kitty-sessionizer" delete < /dev/null > "$TMP/out" 2>&1 ||
+        fail "delete failed: $(<"$TMP/out")"
+    [[ ! -e "$A" ]] || fail "marked session kept: $(<"$TMP/out")"
+    [[ -e "$B" ]] || fail "unmarked session deleted"
+}
+
 picker_paths() {
     typeset -ga reply=()
     local line
