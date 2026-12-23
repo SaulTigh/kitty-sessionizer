@@ -87,6 +87,7 @@ else
     for ks_line in "${reply[@]}"; do
         (( ${+ks_target_set[$ks_line]} )) || ks_kept+=("$ks_line")
     done
+    mkdir -p "${KS_ACTIVE_TRACKER:h}"
     ks_write_lines "$KS_ACTIVE_TRACKER" "${ks_kept[@]}"
     (( ks_current_gone )) && rm -f "$KS_CURRENT_TRACKER"
 fi

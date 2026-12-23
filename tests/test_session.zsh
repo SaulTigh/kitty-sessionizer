@@ -293,6 +293,14 @@ test_delete_removes_a_marked_session_without_a_second_prompt() {
     [[ -e "$B" ]] || fail "unmarked session deleted"
 }
 
+test_delete_works_before_any_session_was_opened() {
+    print -rl -- '#!/bin/sh' '[ "$1" = choose ] && grep work-a' > "$TMP/gum"
+    chmod +x "$TMP/gum"
+    KS_GUM="$TMP/gum" zsh "$KS_ROOT/bin/kitty-sessionizer" delete < /dev/null > "$TMP/out" 2>&1 ||
+        fail "delete failed: $(<"$TMP/out")"
+    [[ "$(<"$TMP/out")" == *"Deleted 1 session"* ]] || fail "no result shown: $(<"$TMP/out")"
+}
+
 picker_paths() {
     typeset -ga reply=()
     local line
